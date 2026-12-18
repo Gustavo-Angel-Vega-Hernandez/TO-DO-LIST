@@ -9,8 +9,7 @@ class Tarea(Base):
     id_secciones = Column(Integer, ForeignKey("secciones.id_secciones"), nullable=False )
     titulo = Column(VARCHAR(30), nullable=False)
     descripcion = Column(VARCHAR(250), nullable=False)
-    status = Column(VARCHAR(10))
+    status = Column(VARCHAR(20))
     fecha_limite = Column(Date)
     
-
-seccion = relationship("Seccion", back_populates="tareas")
+    seccion = relationship("Seccion", back_populates="tareas")

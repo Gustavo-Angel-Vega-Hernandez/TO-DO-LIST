@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 from typing import Optional
 
-class createSection(BaseModel):
+class CreateSection(BaseModel):
     id_usuario: int 
     nombreseccion: str
     

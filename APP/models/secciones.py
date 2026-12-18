@@ -9,6 +9,5 @@ class Seccion (Base):
     id_usuario = Column(Integer,  ForeignKey("usuarios.id_usuario"), nullable= False)
     nombreseccion = Column(VARCHAR(30), nullable=False)
     
-
-usuario = relationship("Usuario", back_populates="secciones")
-tareas = relationship("Tarea", back_populates="seccion")
+    usuario = relationship("Usuario", back_populates="secciones")
+    tareas = relationship("Tarea", back_populates="seccion")

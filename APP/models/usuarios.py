@@ -12,5 +12,4 @@ class Usuario(Base):
     email = Column(VARCHAR(50), unique=True, nullable=False)
     contrasena_hash = Column(VARCHAR(255), nullable=False)
     
-    
-secciones = relationship("Seccion", back_populates="usuario")
+    secciones = relationship("Seccion", back_populates="usuario")

@@ -6,7 +6,7 @@ class CreateUser(BaseModel):
     apellido_mat: str
     apellido_pat: str
     email: EmailStr
-    contrasena_hash: str
+    contrasena: str
     
 class UpdateUser(BaseModel):
     nombre: Optional[str] = None
