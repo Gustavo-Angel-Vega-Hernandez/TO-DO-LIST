@@ -1,4 +1,4 @@
-from sqlalchemy.ext.asyncio import async_session
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from APP.models.secciones import Seccion
 from APP.schemas.secciones_schema import createSection, UpdateSection
