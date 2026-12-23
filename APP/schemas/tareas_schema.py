@@ -6,7 +6,7 @@ class CreateTarea (BaseModel):
     id_secciones: int
     titulo: str
     descripcion: str
-    status: Optional[str] = "Pendiente"
+    status: str = "Pendiente"
     fecha_limite: Optional[date] = None
     
 class UpdateTarea (BaseModel):
