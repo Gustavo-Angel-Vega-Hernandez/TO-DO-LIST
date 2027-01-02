@@ -7,10 +7,16 @@ from APP.schemas.tareas_schema import CreateTarea, UpdateTarea
 #Operaciones
 
 # 1. Crear una tarea
-async def crear_tarea(db: AsyncSession, tarea_in: CreateTarea) -> Tarea:
+async def crear_tarea(db: AsyncSession, id_usuario: int,tarea_in: CreateTarea) -> Tarea | None:
     datos_tarea = tarea_in.model_dump()
-    nueva_tarea = Tarea(**datos_tarea)
+    nueva_tarea = Tarea(**datos_tarea)  
     
+    stmt = select(Seccion).where(Seccion.id_secciones == tarea_in.id_secciones, Seccion.id_usuario == id_usuario)
+    resultado = await db.execute(stmt)
+    seccion = resultado.scalar_one_or_none()
+    
+    if not seccion:
+        return None
     
     db.add(nueva_tarea)
     await db.commit()

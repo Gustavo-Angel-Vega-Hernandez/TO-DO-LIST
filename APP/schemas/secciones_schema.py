@@ -2,7 +2,6 @@ from pydantic import BaseModel
 from typing import Optional
 
 class CreateSection(BaseModel):
-    id_usuario: int 
     nombreseccion: str
     
 class UpdateSection(BaseModel):
